@@ -3,630 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معجم المصطلحات الفقهية للإمام الغزالي — كيمياي سعادة</title>
+  <title>معجم المصطلحات الفقهية والسلوكية في كيمياء السعادة (KS-001 – KS-200)</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #f6f3ec;
-      --surface: #ffffff;
-      --surface-alt: #fbf9f5;
-      --text: #1f2421;
-      --muted: #5e665f;
-      --accent: #1e4d3b;
-      --accent-light: #e7f0ec;
-      --gold: #9a6b1f;
-      --border: #dfd8ca;
-      --shadow: 0 6px 24px rgba(31, 36, 33, 0.06);
-      --radius: 14px;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --primary: #1e3a2f;
+      --accent: #2d5a47;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.85;
+      line-height: 1.7;
     }
-
     header {
-      background: linear-gradient(135deg, #163a2c 0%, #245c47 100%);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
-      padding: 2.4rem 1.2rem 2rem;
-      border-bottom: 4px solid var(--gold);
+      padding: 28px 20px;
+      text-align: center;
     }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      color: #f4e6c8;
-      padding: 0.25rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 0.65rem;
-    }
-
-    h1 {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-      font-weight: 700;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: #e6efe9;
-      font-size: 1.05rem;
-      max-width: 780px;
-    }
-
-    main {
-      padding: 1.5rem 0 3rem;
-    }
-
-    .controls {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 0.75rem;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    input[type="search"],
-    select,
-    input[type="text"],
-    textarea {
-      width: 100%;
-      padding: 0.7rem 0.9rem;
+    header h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 4px 0; opacity: 0.95; font-size: 0.98rem; }
+    .container { max-width: 1150px; margin: 24px auto; padding: 0 16px; }
+    .toolbar {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-family: inherit;
-      font-size: 1rem;
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 2px solid var(--accent);
-      border-color: var(--accent);
-      background: #fff;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 0.72rem 1.1rem;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: var(--accent-light);
-      color: var(--accent);
-      border: 1px solid #c7dad1;
-    }
-
-    .stats-bar {
+      padding: 16px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      gap: 12px;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      color: var(--muted);
-      font-size: 0.98rem;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
-
+    .toolbar input, .toolbar select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      min-width: 240px;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-block;
+    }
+    .btn:hover { background: var(--accent); }
+    .stats { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
     }
-
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.2rem 1.3rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
+      border-radius: 10px;
+      padding: 16px;
     }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .term {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--accent);
+    .badge {
+      display: inline-block;
+      background: #e8f1ec;
+      color: var(--primary);
       font-weight: 700;
-    }
-
-    .persian-term {
-      font-size: 1.08rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .tag {
-      background: var(--accent-light);
-      color: var(--accent);
-      padding: 0.15rem 0.65rem;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      white-space: nowrap;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
     }
-
-    .definition {
-      margin: 0;
-      font-size: 1.04rem;
-    }
-
-    .note {
-      margin: 0;
-      padding-top: 0.5rem;
-      border-top: 1px dashed var(--border);
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 20, 17, 0.55);
+    .term { font-weight: 700; font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; }
+    .field { font-size: 0.9rem; margin: 6px 0; }
+    .field strong { color: var(--accent); }
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      max-width: 560px;
-      width: 100%;
-      padding: 1.4rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal h2 {
-      margin: 0 0 1rem;
-      color: var(--accent);
-    }
-
-    .form-group {
-      margin-bottom: 0.85rem;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 0.3rem;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 2.2rem 1rem;
-      color: var(--muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem 1rem 2.5rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 720px) {
-      .controls {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container">
-      <div class="badge">معجم رقمي فقهي • الدراسات الفارسية والفقه الإسلامي</div>
-      <h1>معجم المصطلحات الفقهية للإمام الغزالي</h1>
-      <p class="subtitle">
-        معجم تفاعلي للمصطلحات الفقهية والأصولية والتعبّدية في إطار محاور «كيمياي سعادة» لحجة الإسلام أبي حامد الغزالي.
-      </p>
-    </div>
+    <h1>معجم المصطلحات الفقهية والسلوكية في «كيمياء السعادة»</h1>
+    <p>نطاق المعجم: KS-001 إلى KS-200 — إعداد ومراجعة: د. سهير حمدي إبراهيم السيد</p>
   </header>
 
-  <main class="container">
-    <section class="controls" aria-label="أدوات البحث والتصفية">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="ابحث بالمصطلح الفقهي العربي أو الفارسي أو الحكم والمعنى..."
-        aria-label="بحث في المصطلحات الفقهية"
-      />
-      <select id="categoryFilter" aria-label="تصفية حسب المحور">
-        <option value="all">جميع المحاور</option>
-        <option value="معرفة النفس">معرفة النفس</option>
-        <option value="معرفة الله">معرفة الله</option>
-        <option value="معرفة الدنيا">معرفة الدنيا</option>
-        <option value="معرفة الآخرة">معرفة الآخرة</option>
+  <div class="container">
+    <div id="notice" class="notice"></div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ابحثي بالرمز (KS-001) أو المصطلح أو الحكم أو المرجع..." />
+      <select id="pillarFilter">
+        <option value="">كل المحاور والأبواب</option>
+        <option value="عبادات">ركن العبادات</option>
+        <option value="عادات">ركن العادات والمعاملات والأحكام</option>
+        <option value="مهلكات">ركن المهلكات</option>
+        <option value="منجيات">ركن المنجيات</option>
       </select>
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <button type="button" class="btn btn-primary" id="openModalBtn">+ إضافة مصطلح</button>
-        <button type="button" class="btn btn-secondary" id="exportBtn" title="تصدير المصطلحات">تصدير JSON</button>
-      </div>
-    </section>
-
-    <div class="stats-bar">
-      <div id="resultsCount">جاري تحميل المصطلحات الفقهية...</div>
-      <div id="activeFilterLabel">المحور: جميع المحاور</div>
+      <a class="btn" href="معجم_المصطلحات_الفقهية_كيمياء_السعادة_نهائي_200-v2.xlsx" download>
+        تنزيل ملف الإكسل المعتمد
+      </a>
     </div>
 
-    <section class="grid" id="termsGrid" aria-live="polite"></section>
-  </main>
-
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h2 id="modalTitle">إضافة مصطلح فقهي جديد إلى المعجم</h2>
-      <form id="addTermForm">
-        <div class="form-group">
-          <label for="termAr">المصطلح الفقهي العربي</label>
-          <input type="text" id="termAr" required placeholder="مثال: النية أو الطهارة أو الخيار" />
-        </div>
-        <div class="form-group">
-          <label for="termFa">المصطلح الفارسي (إن وُجد)</label>
-          <input type="text" id="termFa" placeholder="مثال: نیت یا طهارت" />
-        </div>
-        <div class="form-group">
-          <label for="termCategory">المحور</label>
-          <select id="termCategory" required>
-            <option value="معرفة النفس">معرفة النفس</option>
-            <option value="معرفة الله">معرفة الله</option>
-            <option value="معرفة الدنيا">معرفة الدنيا</option>
-            <option value="معرفة الآخرة">معرفة الآخرة</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="termDefinition">التعريف الفقهي والمعنى الاصطلاحي</label>
-          <textarea id="termDefinition" rows="3" required placeholder="اكتب شرح المصطلح الفقهي ودلالته عند الغزالي..."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="termNote">إشارة فقهية أو أصولية أو مقارنة (اختياري)</label>
-          <input type="text" id="termNote" placeholder="مثال: ركن صحة العبادات وميزان العمل" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="closeModalBtn">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ المصطلح</button>
-        </div>
-      </form>
-    </div>
+    <div id="stats" class="stats">جاري تحميل بيانات المعجم...</div>
+    <div id="cardsGrid" class="grid"></div>
   </div>
 
-  <footer>
-    معجم المصطلحات الفقهية للإمام الغزالي — نسخة رقمية تفاعلية
-  </footer>
-
   <script>
-    const STORAGE_KEY = "ghazali_fiqh_kimiya_saadat_v2";
+    const EXCEL_FILE = "معجم_المصطلحات_الفقهية_كيمياء_السعادة_نهائي_200-v2.xlsx";
+    let allRows = [];
 
-    const initialTerms = [
-      {
-        id: 1,
-        ar: "النية",
-        fa: "نیت",
-        category: "معرفة النفس",
-        definition: "قصد القلب المتوجه نحو الفعل امتثالاً لأمر الله تعالى وتقرباً إليه، وهي مناط صحة العبادات وتمييز العادة عن العبادة.",
-        note: "يعتني الغزالي بالجمع بين اشتراط النية في الفقه وحضور الباعث القلبي في السلوك."
-      },
-      {
-        id: 2,
-        ar: "الطهارة (ظاهرة وباطنة)",
-        fa: "طهارت ظاهری و باطنی",
-        category: "معرفة النفس",
-        definition: "رفع الحدث وإزالة الخبث في الظاهر وفق أحكام الشريعة، وتطهير القلب عن الأحقاد والحسد والرياء في الباطن استعداداً للمناجاة.",
-        note: "يبرز الغزالي التلازم بين طهارة الجوارح وفق أحكام الفقه وطهارة السريرة."
-      },
-      {
-        id: 3,
-        ar: "التكليف والأهلية",
-        fa: "تکلیف و اهلیت",
-        category: "معرفة النفس",
-        definition: "إلزام المكلف العاقل البالغ بمقتضى خطاب الشرع أمراً ونهياً، مع مراعاة قدرة النفس واستعدادها لحمل الأمانة.",
-        note: "يربط الغزالي بين شروط التكليف الشرعية وتهذيب قوى النفس الإنسانية."
-      },
-      {
-        id: 4,
-        ar: "الفرض والواجب",
-        fa: "فرض و واجب",
-        category: "معرفة الله",
-        definition: "ما طلبه الشارع طلباً جازماً ملزماً يثاب فاعله امتثالاً ويعاقب تاركه، ويُعدّ رأس المال في التقرب إلى الله قبل النوافل.",
-        note: "يقدّم الغزالي الفرائض والواجبات على المستحبات في ميزان العمل الفقهي."
-      },
-      {
-        id: 5,
-        ar: "الصلاة (أركانها وحضور القلب)",
-        fa: "نماز و حضور دل",
-        category: "معرفة الله",
-        definition: "عبادة ذات أقوال وأفعال مفتتحة بالتكبير مختتمة بالتسليم بشروطها وأركانها، ولبّها الخشوع وحضور القلب بين يدي الله.",
-        note: "يميز الغزالي بين صحة الظاهر باستيفاء الأركان وكمال الباطن بالحضور والمراقبة."
-      },
-      {
-        id: 6,
-        ar: "الحج والسفر الشرعي",
-        fa: "حج و سفر شرعی",
-        category: "معرفة الله",
-        definition: "قصد البيت الحرام لأداء المناسك في أوقات مخصوصة بشروطها وأركانها، وهو نموذج للسفر المنضبط بالآداب والأحكام الشرعية.",
-        note: "تظهر فيه العلاقة بين أحكام المناسك الفقهية ومعاني التجرد والإنابة."
-      },
-      {
-        id: 7,
-        ar: "المعاملات والكسب الحلال",
-        fa: "معاملات و کسب حلال",
-        category: "معرفة الدنيا",
-        definition: "الضوابط الشرعية التي تنظم العقود والبيوع والشركات والمكاسب، بحيث يكون المال مأخوذاً من وجه مشروع خالياً من الغرر والظلم.",
-        note: "يولي الغزالي عناية خاصة بفقه السوق وأمانة التاجر وصحة العقود."
-      },
-      {
-        id: 8,
-        ar: "الربا والشبهة",
-        fa: "ربا و شبهه",
-        category: "معرفة الدنيا",
-        definition: "الربا زيادة مخصوصة في أموال معينة أو فضل في المعاوضات الربوية، والشبهة أمر متردد بين الحلال والحرام يقتضي الورع والاحتياط.",
-        note: "من أبرز أبواب الفقه المالي التي يربطها الغزالي بحفظ الذمة وصيانة الكسب."
-      },
-      {
-        id: 9,
-        ar: "الزكاة وحقوق المال",
-        fa: "زکات و حقوق مال",
-        category: "معرفة الدنيا",
-        definition: "حق واجب في مال مخصوص لطائفة مخصوصة متى بلغ النصاب وحال الحول، وتُعدّ تطهيراً للمال ومواساةً للفقراء.",
-        note: "تجمع بين الفريضة المالية المحددة في الفقه وشكر النعمة في الدنيا."
-      },
-      {
-        id: 10,
-        ar: "التوبة وحقوق العباد",
-        fa: "توبه و حقوق بندگان",
-        category: "معرفة الآخرة",
-        definition: "الرجوع عن المعصية بالندم والإقلاع والعزم على عدم العود، ولا تصح في مظالم الخلق إلا برد الحقوق أو استحلال أصحابها قبل لقاء الله.",
-        note: "يشدد الغزالي على أن التوبة الفقهية والأخلاقية ترتبط مباشرة بالاستعداد للآخرة."
-      },
-      {
-        id: 11,
-        ar: "الصوم وحفظ الجوارح",
-        fa: "روزه و نگهداری اندام‌ها",
-        category: "معرفة الآخرة",
-        definition: "الإمساك عن المفطرات الشرعية من طلوع الفجر إلى غروب الشمس بنية، وكماله بكف اللسان والسمع والبصر عن الآثام استعداداً للجزاء.",
-        note: "يُبرز الغزالي مراتب الصوم من الإمساك الحسي إلى صون الجوارح والقلب."
-      },
-      {
-        id: 12,
-        ar: "المحاسبة والورع",
-        fa: "محاسبه و ورع",
-        category: "معرفة الآخرة",
-        definition: "مراجعة الإنسان أعماله وأقواله قبل أن يُحاسب يوم القيامة، والورع هو ترك المباحات المشتبهة خشية الوقوع في المحظور.",
-        note: "منهج عملي يربط فقه الأحكام باليقظة تجاه الحساب والمآل."
-      }
-    ];
-
-    function loadTerms() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
-          }
-        }
-      } catch (err) {
-        console.warn("تعذر قراءة التخزين المحلي، سيتم استخدام القائمة الافتراضية.", err);
-      }
-      return initialTerms;
-    }
-
-    let terms = loadTerms();
-
-    function saveTerms() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(terms));
-      } catch (err) {
-        console.warn("تعذر حفظ المصطلحات محلياً.", err);
-      }
-    }
-
-    const searchInput = document.getElementById("searchInput");
-    const categoryFilter = document.getElementById("categoryFilter");
-    const termsGrid = document.getElementById("termsGrid");
-    const resultsCount = document.getElementById("resultsCount");
-    const activeFilterLabel = document.getElementById("activeFilterLabel");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const openModalBtn = document.getElementById("openModalBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const addTermForm = document.getElementById("addTermForm");
-    const exportBtn = document.getElementById("exportBtn");
-
-    function normalizeArabic(text = "") {
-      return text
-        .toString()
-        .toLowerCase()
-        .replace(/[إأآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .replace(/ک/g, "ك")
-        .replace(/ی/g, "ي")
-        .replace(/[\u064B-\u065F\u0670]/g, "")
-        .trim();
-    }
-
-    function escapeHtml(text = "") {
-      return text
-        .toString()
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function renderTerms() {
-      const query = normalizeArabic(searchInput.value);
-      const selectedCategory = categoryFilter.value;
-
-      const filtered = terms.filter((item) => {
-        const matchesCategory =
-          selectedCategory === "all" || item.category === selectedCategory;
-
-        if (!matchesCategory) return false;
-        if (!query) return true;
-
-        const combined = normalizeArabic(
-          `${item.ar} ${item.fa || ""} ${item.category} ${item.definition} ${item.note || ""}`
-        );
-        return combined.includes(query);
-      });
-
-      activeFilterLabel.textContent =
-        selectedCategory === "all"
-          ? "المحور: جميع المحاور"
-          : `المحور: ${selectedCategory}`;
-
-      resultsCount.textContent = `عدد المصطلحات الفقهية المعروضة: ${filtered.length} من أصل ${terms.length}`;
-
-      if (filtered.length === 0) {
-        termsGrid.innerHTML = `
-          <div class="empty-state">
-            <p style="margin: 0 0 0.4rem; font-weight: 700; font-size: 1.1rem;">لا توجد مصطلحات فقهية مطابقة لبحثك الحالي</p>
-            <p style="margin: 0;">جرّب تغيير كلمة البحث أو اختيار «جميع المحاور» أو إضافة مصطلح فقهي جديد.</p>
-          </div>
-        `;
+    function renderRows(rows) {
+      const grid = document.getElementById("cardsGrid");
+      const stats = document.getElementById("stats");
+      stats.textContent = `عدد المداخل المعروضة: ${rows.length} من أصل ${allRows.length}`;
+      if (!rows.length) {
+        grid.innerHTML = "<p>لا توجد نتائج مطابقة للبحث الحالي.</p>";
         return;
       }
-
-      termsGrid.innerHTML = filtered
-        .map(
-          (item) => `
+      grid.innerHTML = rows.map((r) => {
+        const vals = Object.values(r);
+        const col1 = vals[0] || "";
+        const col2 = vals[1] || "";
+        const col3 = vals[2] || "";
+        const col4 = vals[3] || "";
+        const col5 = vals[4] || "";
+        const col6 = vals[5] || "";
+        const col7 = vals[6] || "";
+        const col8 = vals[7] || "";
+        return `
           <article class="card">
-            <div class="card-top">
-              <div>
-                <h2 class="term">${escapeHtml(item.ar)}</h2>
-                ${item.fa ? `<div class="persian-term">${escapeHtml(item.fa)}</div>` : ""}
-              </div>
-              <span class="tag">${escapeHtml(item.category)}</span>
-            </div>
-            <p class="definition">${escapeHtml(item.definition)}</p>
-            ${item.note ? `<p class="note">${escapeHtml(item.note)}</p>` : ""}
+            <span class="badge">${col2}</span>
+            <div class="term">${col1}</div>
+            <div class="field"><strong>الشاهد والترجمة:</strong> ${col3}</div>
+            <div class="field"><strong>الإحياء:</strong> ${col4}</div>
+            <div class="field"><strong>المقابل الفقهي:</strong> ${col5}</div>
+            <div class="field"><strong>الظاهر والباطن:</strong> ${col6}</div>
+            <div class="field"><strong>المراجع:</strong> ${col7}</div>
+            <div class="field"><strong>التدقيق:</strong> ${col8}</div>
           </article>
-        `
-        )
-        .join("");
+        `;
+      }).join("");
     }
 
-    searchInput.addEventListener("input", renderTerms);
-    categoryFilter.addEventListener("change", renderTerms);
-
-    openModalBtn.addEventListener("click", () => {
-      modalBackdrop.classList.add("open");
-      document.getElementById("termAr").focus();
-    });
-
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      addTermForm.reset();
-    }
-
-    closeModalBtn.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) {
-        closeModal();
-      }
-    });
-
-    addTermForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const ar = document.getElementById("termAr").value.trim();
-      const fa = document.getElementById("termFa").value.trim();
-      const category = document.getElementById("termCategory").value;
-      const definition = document.getElementById("termDefinition").value.trim();
-      const note = document.getElementById("termNote").value.trim();
-
-      if (!ar || !definition) return;
-
-      const newItem = {
-        id: Date.now(),
-        ar,
-        fa,
-        category,
-        definition,
-        note
-      };
-
-      terms = [newItem, ...terms];
-      saveTerms();
-      renderTerms();
-      closeModal();
-    });
-
-    exportBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(terms, null, 2)], {
-        type: "application/json;charset=utf-8"
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const p = document.getElementById("pillarFilter").value.trim();
+      const filtered = allRows.filter((row) => {
+        const text = Object.values(row).join(" ").toLowerCase();
+        const pillarText = String(Object.values(row)[1] || "");
+        const matchesQuery = !q || text.includes(q);
+        const matchesPillar = !p || pillarText.includes(p);
+        return matchesQuery && matchesPillar;
       });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "ghazali-fiqh-glossary.json";
-      link.click();
-      URL.revokeObjectURL(url);
-    });
+      renderRows(filtered);
+    }
 
-    renderTerms();
+    async function loadLexicon() {
+      const notice = document.getElementById("notice");
+      try {
+        const res = await fetch(encodeURI(EXCEL_FILE));
+        if (!res.ok) throw new Error("تعذر الوصول إلى ملف الإكسل");
+        const buffer = await res.arrayBuffer();
+        const wb = XLSX.read(buffer, { type: "array" });
+        const sheetName = wb.SheetNames.includes("المصطلحات الفقهية")
+          ? "المصطلحات الفقهية"
+          : wb.SheetNames[0];
+        const json = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
+        allRows = json;
+        applyFilters();
+      } catch (err) {
+        notice.style.display = "block";
+        notice.textContent =
+          "ملاحظة: تأكدي من وجود ملف الإكسل بنفس الاسم في الجذر الرئيسي للمستودع، وأن الصفحة تُفتح عبر GitHub Pages أو Netlify وليس كملف محلي منفرد.";
+        document.getElementById("stats").textContent = "تعذر تحميل البيانات تلقائياً في هذا الوضع.";
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("pillarFilter").addEventListener("change", applyFilters);
+    loadLexicon();
   </script>
 </body>
 </html>
