@@ -110,11 +110,7 @@
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="ابحثي بالرمز (KS-001) أو المصطلح أو الحكم أو المرجع..." />
       <select id="pillarFilter">
-        <option value="">كل المحاور والأبواب</option>
-        <option value="عبادات">ركن العبادات</option>
-        <option value="عادات">ركن العادات والمعاملات والأحكام</option>
-        <option value="مهلكات">ركن المهلكات</option>
-        <option value="منجيات">ركن المنجيات</option>
+        <option value="">كل المحاور والتصنيفات</option>
       </select>
       <a class="btn" href="معجم_المصطلحات_الفقهية_كيمياء_السعادة_نهائي_200-v2.xlsx" download>
         تنزيل ملف الإكسل المعتمد
@@ -167,9 +163,9 @@
       const p = document.getElementById("pillarFilter").value.trim();
       const filtered = allRows.filter((row) => {
         const text = Object.values(row).join(" ").toLowerCase();
-        const pillarText = String(Object.values(row)[1] || "");
+        const pillarText = String(Object.values(row)[1] || "").trim();
         const matchesQuery = !q || text.includes(q);
-        const matchesPillar = !p || pillarText.includes(p);
+        const matchesPillar = !p || pillarText === p;
         return matchesQuery && matchesPillar;
       });
       renderRows(filtered);
@@ -187,6 +183,10 @@
           : wb.SheetNames[0];
         const json = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
         allRows = json;
+        const selectEl = document.getElementById("pillarFilter");
+        const categories = [...new Set(json.map((r) => String(Object.values(r)[1] || "").trim()).filter(Boolean))];
+        selectEl.innerHTML = '<option value="">كل المحاور والتصنيفات</option>' +
+          categories.map((cat) => `<option value="${cat}">${cat}</option>`).join("");
         applyFilters();
       } catch (err) {
         notice.style.display = "block";
